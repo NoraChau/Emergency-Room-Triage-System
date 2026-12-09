@@ -1,6 +1,6 @@
 #include "Patient.h"
 #include "heap.h"
-#include "LL.h"
+#include "LinkedList.h"
 #include <iostream>
 #include <vector>
 #include <ctime>
@@ -23,7 +23,7 @@ int main () {
 
     // build arrays for Min-Heap and Linked List implementations
     TriageHeap patientHeap = TriageHeap();
-    LL patientLinkedList = LL();
+    LinkedList patientLinkedList = LinkedList();
     for (uint32_t i = 0; i < patientArray.size(); i++) {
         patientHeap.insert(patientArray[i]);
         patientLinkedList.insert(patientArray[i]);
