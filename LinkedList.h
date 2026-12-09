@@ -22,8 +22,8 @@ public:
     void insert(const Patient &patient); // Insert patient into the queue based off of severity
     void remove(const Patient &patient); // Remove a patient from the queue
     void process(const Patient &patient); // Process a patient (remove them from the queue based off top priority)
-    void peek(); // Show the patient with most priority
-    void print(); // Print the patient list
+    void seeMostUrgent(); // Show the patient with the highest priority inside the queue
+    void printQueue(); // Print the patient list
 };
 
 
@@ -117,11 +117,31 @@ void LinkedList::process(const Patient &patient) {
     delete temp;
 }
 
-/* Peek Function */
-void LinkedList::peek() {
+/**
+ * See the patient with the highest priority in the queue based off of severity and arrival.
+ */
+void LinkedList::seeMostUrgent() {
+
+    cout << "Most Urgent Patient: " << head->patient.getName() << "Severity Index: " << head->patient.getSeverity();
 
 }
 
-void LinkedList::print() {
+/**
+ * Prints the Emergency Room Triage System Queue.
+ */
+void LinkedList::printQueue() {
 
+    // create a temp pointer
+    Node* temp = head;
+
+
+    int i = 0; // counter for each patient in list
+    while (temp != tail) {   // while temp does not equal the tail
+        // print patient name and severity
+        i++;
+        cout << "(" << i << ")" << "Patient Name: " << temp->patient.getName() << ", Severity Index: " << temp->patient.getSeverity();
+    }
+    // print the patient name and severity of the last node with the tail pointer
+    cout << "(" << i << ")" << "Patient Name: " << temp->patient.getName() << ", Severity Index: " << temp->patient.getSeverity();
+    
 }
