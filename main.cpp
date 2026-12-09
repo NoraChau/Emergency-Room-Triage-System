@@ -34,7 +34,7 @@ int main () {
     std::cout << std::endl;
 
     std::cout << "Original Patient Linked List: " << std::endl;
-    // TODO: Linked List print
+    patientLinkedList.printQueue();
     std::cout << std::endl;
 
     std::cout << "===============================================================" << std::endl;
@@ -48,7 +48,7 @@ int main () {
 
     std::cout << "Linked List Insert: Devin-1" << std::endl;
     start = std::clock();
-    // TODO: Linked List Insert
+    patientLinkedList.insert(Patient("Devin", 1));
     end = std::clock();
     std::cout << "Elapsed time: " << (double(end - start) / CLOCKS_PER_SEC) * 1000.0 << " ms" << std::endl;
     std::cout << std::endl;
@@ -64,7 +64,7 @@ int main () {
 
     std::cout << "Linked List Delete: Alisa-5" << std::endl;
     start = std::clock();
-    // TODO: Linked List Delete
+    patientLinkedList.remove(patientArray.back());
     end = std::clock();
     std::cout << "Elapsed time: " << (double(end - start) / CLOCKS_PER_SEC) * 1000.0 << " ms" << std::endl;
     std::cout << std::endl;

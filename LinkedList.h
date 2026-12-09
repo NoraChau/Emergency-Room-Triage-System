@@ -148,7 +148,7 @@ void LinkedList::printQueue() {
     while (temp) {   // while temp does not equal the tail
         // print patient name and severity
         i++;
-        cout << "(" << i << ")" << "Patient Name: " << temp->patient.getName() << ", Severity Index: " << temp->patient.getSeverity();
+        cout << "(" << i << ")" << "Patient Name: " << temp->patient.getName() << ", Severity Index: " << temp->patient.getSeverity() << endl;
         temp = temp->next;
     }
 
