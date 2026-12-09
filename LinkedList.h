@@ -136,12 +136,11 @@ void LinkedList::printQueue() {
 
 
     int i = 0; // counter for each patient in list
-    while (temp != tail) {   // while temp does not equal the tail
+    while (temp) {   // while temp does not equal the tail
         // print patient name and severity
         i++;
         cout << "(" << i << ")" << "Patient Name: " << temp->patient.getName() << ", Severity Index: " << temp->patient.getSeverity();
+        temp = temp->next;
     }
-    // print the patient name and severity of the last node with the tail pointer
-    cout << "(" << i << ")" << "Patient Name: " << temp->patient.getName() << ", Severity Index: " << temp->patient.getSeverity();
     
 }
