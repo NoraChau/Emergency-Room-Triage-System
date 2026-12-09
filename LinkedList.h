@@ -8,34 +8,35 @@ struct Node {
     Node(Patient patient_) : patient(patient_), next(nullptr) {};
 };
 
-class LL {
+class LinkedList {
 private:
     Node* head;
     Node* tail;
 
 public:
-    LL() : head(nullptr), tail(nullptr) {}; // Constructor
-    ~LL(); // Destructor
+    LinkedList() : head(nullptr), tail(nullptr) {}; // Constructor
+    ~LinkedList(); // Destructor
 
     void insert(const Patient &patient); // Insert patient into the queue based off of severity
     void remove(const Patient &patient); // Remove a patient from the queue
     void process(const Patient &patient); // Process a patient (remove them from the queue based off top priority)
     void peek(); // Show the patient with most priority
+    void print(); // Print the patient list
 };
 
 
 /* Insert function */
-void LL::insert(const Patient &patient) {
+void LinkedList::insert(const Patient &patient) {
     Node* node = new Node(patient);
 
-    // There is no node in the LL
+    // There is no node in the LinkedList
     if(!head) {
         head = node;
         tail = node;
         return;
     }
 
-    /* There is only one node in the LL */
+    /* There is only one node in the LinkedList */
     if(!head->next) {
         head->next = node;
         tail = node;
@@ -65,9 +66,9 @@ void LL::insert(const Patient &patient) {
 }
 
 /* Remove function */
-void LL::remove(const Patient &patient) { // Solves issue if a patient has the same name 
+void LinkedList::remove(const Patient &patient) { // Solves issue if a patient has the same name 
     
-    // If there is no nodes in the LL, no patients
+    // If there is no nodes in the LinkedList, no patients
     if (!head) return;
 
     // If the patient is stored in the head node
@@ -92,11 +93,15 @@ void LL::remove(const Patient &patient) { // Solves issue if a patient has the s
 }
 
 /* Process Function */
-void LL::process(const Patient &patient) {
+void LinkedList::process(const Patient &patient) {
 
 }
 
 /* Peek Function */
-void LL::peek() {
+void LinkedList::peek() {
+
+}
+
+void LinkedList::print() {
 
 }
