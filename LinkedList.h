@@ -1,5 +1,7 @@
 #include <string>
 #include "Patient.h"
+#include <iostream>
+using namespace std;
 
 struct Node {
     Patient patient;
@@ -25,7 +27,9 @@ public:
 };
 
 
-/* Insert function */
+/**
+ * Insert a patient into the queue
+ */
 void LinkedList::insert(const Patient &patient) {
     Node* node = new Node(patient);
 
@@ -65,7 +69,9 @@ void LinkedList::insert(const Patient &patient) {
     return;
 }
 
-/* Remove function */
+/**
+ * Remove a patient from the queue
+ */
 void LinkedList::remove(const Patient &patient) { // Solves issue if a patient has the same name 
     
     // If there is no nodes in the LinkedList, no patients
@@ -92,9 +98,23 @@ void LinkedList::remove(const Patient &patient) { // Solves issue if a patient h
     delete temp;
 }
 
-/* Process Function */
+/**
+ * Process a patient according to their severity.
+ * 
+ * Because of the way patients are inserted inside the queue, the patient with the highest severity
+ * is always at the root/head node.
+ * 
+ * @param patient the patient to be processed in the queue.
+ */
 void LinkedList::process(const Patient &patient) {
 
+    // Process the root/head node (patient) with the highest severity (the smallest index)
+    Node* temp = head;
+    head = head->next; // Re-assign head to be the next node in the list
+
+    cout << "Processed " << temp->patient.getName() << " who has a severity index of " << temp->patient.getSeverity() << endl;
+
+    delete temp;
 }
 
 /* Peek Function */
