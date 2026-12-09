@@ -1,10 +1,14 @@
+#pragma once
 #include <cstdint>
+#include <iomanip>
+#include <iostream>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 #include "Patient.h"
 
-struct Node {
+struct HeapNode {
     Patient patient;
     uint64_t insertNum;
 };
@@ -14,7 +18,7 @@ struct Node {
  */
 class TriageHeap {
     private:
-        std::vector<Node> patientArray;
+        std::vector<HeapNode> patientArray;
         uint64_t counter = 0;
 
         /**
@@ -25,11 +29,32 @@ class TriageHeap {
          * @param b second node
          * @returns true if a has higher priority than b, false otherwise
          */
-        bool higherPriority(const Node& a, const Node& b) const {
+        bool higherPriority(const HeapNode& a, const HeapNode& b) const {
             if (a.patient.getSeverity() != b.patient.getSeverity()) {
                 return a.patient.getSeverity() < b.patient.getSeverity();
             }
             return a.insertNum < b.insertNum;
+        }
+
+        /**
+         * Helper function that formats a patient as "Name-Severity".
+         *
+         * @param p patient to format
+         * @return the formatted string
+         */
+        static std::string tag(const Patient& p) {
+            return p.getName() + "-" + std::to_string(p.getSeverity());
+        }
+
+        /**
+         * Helper function that prints one step of an operation: a short
+         * description of what just happened, followed by the queue after it.
+         *
+         * @param step description of the step
+         */
+        void printStep(const std::string& step) const {
+            std::cout << "  " << std::left << std::setw(32) << step;
+            printQueue();
         }
 
         /**
@@ -46,9 +71,13 @@ class TriageHeap {
                 size_t parent = (i - 1) / 2;
                 // check if node has priority over its parent, break if not
                 if (!higherPriority(patientArray[i], patientArray[parent])) break;
-                // swap the nodes
+                // describe the swap before it happens, then swap the nodes
+                std::string step = "swap " + tag(patientArray[i].patient) +
+                                   " <-> " + tag(patientArray[parent].patient);
                 std::swap(patientArray[i], patientArray[parent]);
                 i = parent;
+                // print queue after each pass
+                printStep(step);
             }
         }
 
@@ -75,9 +104,13 @@ class TriageHeap {
                 }
                 // break if neither left or right child nodes have priority
                 if (best == i) break;
-                // swap the current node with whatever child node has priority
+                // describe the swap before it happens, then swap the nodes
+                std::string step = "swap " + tag(patientArray[i].patient) +
+                                   " <-> " + tag(patientArray[best].patient);
                 std::swap(patientArray[i], patientArray[best]);
                 i = best;
+                // print queue after each pass
+                printStep(step);
             }
         }
 
@@ -111,6 +144,8 @@ class TriageHeap {
         void insert(const Patient& patient) {
             // add patient to the end of the queue
             patientArray.push_back({patient, counter++});
+            // print queue with the new patient at the end, before any swaps
+            printStep("append " + tag(patient));
             // move patient up the tree to the correct spot
             moveUp(patientArray.size() - 1);
         }
@@ -133,12 +168,16 @@ class TriageHeap {
 
             // select the highest priority patient
             Patient top = std::move(patientArray.front().patient);
+            std::string step = "process " + tag(top);
             if (patientArray.size() > 1) {
+                step += ", " + tag(patientArray.back().patient) + " to root";
                 // move the tail patient to the head of the queue
                 patientArray.front() = std::move(patientArray.back());
             }
             // remove old tail node copy
             patientArray.pop_back();
+            // print queue with the tail at the root, before any swaps
+            printStep(step);
             // move the new head down as needed to restore priority queue
             if (!patientArray.empty()) moveDown(0);
             return top;
@@ -163,12 +202,16 @@ class TriageHeap {
             // return false if patient was not found
             if (i == patientArray.size()) return false;
 
+            std::string step = "remove " + tag(patientArray[i].patient);
             // move the tail node to the patient-to-be-removed's spot
             if (i != patientArray.size() - 1) {
+                step += ", " + tag(patientArray.back().patient) + " fills gap";
                 patientArray[i] = std::move(patientArray.back());
             }
             // remove old tail node copy
             patientArray.pop_back();
+            // print queue with the gap filled, before any swaps
+            printStep(step);
             // move node up and down as needed to restore priority queue
             if (i < patientArray.size()) {
                 moveUp(i);
@@ -188,5 +231,25 @@ class TriageHeap {
                 throw std::out_of_range("Queue is empty.");
             }
             return patientArray.front().patient;
+        }
+
+        /**
+         * Helper function to print the entire queue without altering it.
+         *
+         * Levels of the tree are separated by " | ": the root, then its
+         * 2 children, then their 4 children, and so on.
+         * Prints "(empty)" if the queue is empty.
+         */
+        void printQueue() const {
+            if (patientArray.empty()) {
+                std::cout << "(empty)" << std::endl;
+                return;
+            }
+            for (size_t i = 0; i < patientArray.size(); ++i) {
+                // index i starts a new level when i + 1 is a power of 2
+                if (i > 0 && ((i + 1) & i) == 0) std::cout << "| ";
+                std::cout << tag(patientArray[i].patient) << " ";
+            }
+            std::cout << std::endl;
         }
 };
