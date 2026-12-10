@@ -77,14 +77,15 @@ void LinkedList::insert(const Patient &patient) {
 
 /**
  * Remove a patient from the queue
+ * @param patient patient to be removed
  */
-void LinkedList::remove(const Patient &patient) { // Solves issue if a patient has the same name
+void LinkedList::remove(const Patient &patient) {
 
     // If there is no nodes in the LinkedList, no patients
     if (!head) return;
 
     // If the patient is stored in the head node
-    if (&(head->patient) == &patient) {
+    if (head->patient.getName() == patient.getName()) {
         Node* temp = head;
         head = head->next;
         delete temp;
@@ -93,7 +94,7 @@ void LinkedList::remove(const Patient &patient) { // Solves issue if a patient h
 
     Node* temp = head;
     Node* prev = nullptr;
-    while (temp && &(temp->patient) != &patient) { // Traverse through all the patients
+    while (temp && temp->patient.getName() != patient.getName()) { // Traverse through all the patients
         prev = temp;
         temp = temp->next;
     }
@@ -145,7 +146,7 @@ void LinkedList::printQueue() {
     while (temp) {   // while temp does not equal the tail
         // print patient name and severity
         i++;
-        cout << "(" << i << ")" << "Patient Name: " << temp->patient.getName() << ", Severity Index: " << temp->patient.getSeverity() << endl;
+        cout << "(" << i << ") " << "Patient Name: " << temp->patient.getName() << ", Severity Index: " << temp->patient.getSeverity() << endl;
         temp = temp->next;
     }
 
