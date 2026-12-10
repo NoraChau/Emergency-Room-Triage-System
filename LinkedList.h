@@ -49,18 +49,17 @@ void LinkedList::insert(const Patient &patient) {
         return;
     }
 
-    /* There is only one node in the LinkedList */
-    if(!head->next) {
-        head->next = node;
-        tail = node;
+    int severity = node->patient.getSeverity();
+
+    // If the new patient is more urgent than the most urgent patient (head), insert it at the front of the queue
+    if (severity < head->patient.getSeverity()) {
+        node->next = head;
+        head = node;
         return;
     }
 
-    /*
-     * If patient has Severity 5, automatically insert at the end.
-     * Arrival time is taken care of by FCFS basis.
-    */
-    if(node->patient.getSeverity() == 5) {
+    // If the new patient is the least urgent so far, insert it at the end of the queue
+    if (severity >= tail->patient.getSeverity()) {
         tail->next = node;
         tail = node;
         return;
@@ -68,14 +67,12 @@ void LinkedList::insert(const Patient &patient) {
 
     Node* current = head;
     Node* prev = nullptr;
-    while(current && current->patient.getSeverity() <= node->patient.getSeverity())  // Stops when the current node has higher Severity
-    {
+    while (current && current->patient.getSeverity() <= severity) {
         prev = current;
         current = current->next;
     }
     prev->next = node;
     node->next = current;
-    return;
 }
 
 /**
