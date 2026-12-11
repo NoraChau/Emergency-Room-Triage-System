@@ -24,10 +24,11 @@ int main () {
     // build arrays for Min-Heap and Linked List implementations
     TriageHeap patientHeap = TriageHeap();
     LinkedList patientLinkedList = LinkedList();
+    patientHeap.build(patientArray);
     for (uint32_t i = 0; i < patientArray.size(); i++) {
-        patientHeap.insert(patientArray[i]);
         patientLinkedList.insert(patientArray[i]);
     }
+
 
     std::cout << "Original Patient Min-Heap: " << std::endl;
     patientHeap.printQueue();
@@ -70,4 +71,15 @@ int main () {
     std::cout << "Elapsed time: " << (double(end - start) / CLOCKS_PER_SEC) * 1000.0 << " ms" << std::endl;
     patientLinkedList.printQueue();
     std::cout << std::endl;
+
+    std::cout << "===============================================================" << std::endl;
+    std::cout << "Find Min Operation" << std::endl;
+    std::cout << "Min-Heap Find Min: " << std::endl;
+    start = std::clock();
+    Patient head = patientHeap.peekHead();
+    end = std::clock();
+    std::cout << "Min-Heap Min: " << head.getName() << "-" << head.getSeverity() << std::endl;
+    std::cout << "Elapsed time: " << (double(end - start) / CLOCKS_PER_SEC) * 1000.0 << " ms" << std::endl;
+
+
 }

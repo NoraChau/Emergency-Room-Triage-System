@@ -88,8 +88,9 @@ class TriageHeap {
          * higher priority than it self.
          *
          * @param i index of the node to move down
+         * @param verbose whether to print the queue after each swap
          */
-        void moveDown(size_t i) {
+        void moveDown(size_t i, bool verbose = true) {
             size_t n = patientArray.size();
             while (true) {
                 // identify the left child and right child of node i
@@ -110,7 +111,7 @@ class TriageHeap {
                 std::swap(patientArray[i], patientArray[best]);
                 i = best;
                 // print queue after each pass
-                printStep(step);
+                if (verbose) printStep(step);
             }
         }
 
@@ -133,6 +134,32 @@ class TriageHeap {
         }
 
     public:
+
+        /**
+         * Builds the queue from a pre-existing array of patients in O(n).
+         *
+         * Replaces any current contents. Patients are first copied in as-is
+         * (insertion numbers follow array order, so ties in severity keep
+         * that order), then every non-leaf node is moved down, starting from
+         * the last parent and working back to the root (bottom-up heapify).
+         *
+         * @param pArray patients to build the queue from
+         */
+        void build(const std::vector<Patient>& pArray) {
+            // copy patients into heap nodes, tagging each with an insertion number
+            patientArray.clear();
+            patientArray.reserve(pArray.size());
+            for (const Patient& p : pArray) {
+                patientArray.push_back({p, counter++});
+            }
+            // move down each parent node, from the last parent back to the root
+            // (silently: building the queue prints nothing)
+            for (size_t i = patientArray.size() / 2; i-- > 0; ) {
+                moveDown(i, false);
+            }
+        }
+
+
         /**
          * Adds a patient to the queue.
          *
@@ -221,12 +248,12 @@ class TriageHeap {
         }
 
         /**
-         * Helper function to view head of queue without removing it.
+         * Helper function to view head of queue (min value) without removing it.
          *
          * @return patient at the head of the queue
          * @throw std::out_of_range if queue is empty
          */
-        const Patient& peek() const {
+        const Patient& peekHead() const {
             if (patientArray.empty()) {
                 throw std::out_of_range("Queue is empty.");
             }
