@@ -80,6 +80,14 @@ int main () {
     end = std::clock();
     std::cout << "Min-Heap Min: " << head.getName() << "-" << head.getSeverity() << std::endl;
     std::cout << "Elapsed time: " << (double(end - start) / CLOCKS_PER_SEC) * 1000.0 << " ms" << std::endl;
+    
+    std::cout << "Linked List Find Min: " << std::endl;
+    start = std::clock();
+    patientLinkedList.seeMostUrgent();
+    end = std::clock();
+    std::cout << "Elapsed time: " << (double(end - start) / CLOCKS_PER_SEC) * 1000.0 << " ms" << std::endl;
+
+
 
 
 }
