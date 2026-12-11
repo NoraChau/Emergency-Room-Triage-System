@@ -128,7 +128,7 @@ void LinkedList::process() {
  */
 void LinkedList::seeMostUrgent() {
 
-    cout << "Most Urgent Patient: " << head->patient.getName() << "Severity Index: " << head->patient.getSeverity();
+    cout << "Most Urgent Patient: " << head->patient.getName() << ", Severity Index: " << head->patient.getSeverity() << endl;
 
 }
 
