@@ -30,7 +30,7 @@ public:
 
     void insert(const Patient &patient); // Insert patient into the queue based off of severity
     void remove(const Patient &patient); // Remove a patient from the queue
-    void process(const Patient &patient); // Process a patient (remove them from the queue based off top priority)
+    void process(); // Process a patient (remove them from the queue based off top priority)
     void seeMostUrgent(); // Show the patient with the highest priority inside the queue
     void printQueue(); // Print the patient list
 };
@@ -111,9 +111,8 @@ void LinkedList::remove(const Patient &patient) {
  * Because of the way patients are inserted inside the queue, the patient with the highest severity
  * is always at the root/head node.
  *
- * @param patient the patient to be processed in the queue.
  */
-void LinkedList::process(const Patient &patient) {
+void LinkedList::process() {
 
     // Process the root/head node (patient) with the highest severity (the smallest index)
     Node* temp = head;
