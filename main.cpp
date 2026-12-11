@@ -70,5 +70,4 @@ int main () {
     std::cout << "Elapsed time: " << (double(end - start) / CLOCKS_PER_SEC) * 1000.0 << " ms" << std::endl;
     patientLinkedList.printQueue();
     std::cout << std::endl;
-
 }
